@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>PREVIEW – Handyman to the Rescue | Cleveland Handyman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#0f1f33; --navy-2:#162a44; --red:#d6382b; --red-dark:#b12b20;
+--cream:#f7f4ef; --ink:#1c1c1c; --muted:#5b6472; --line:#e4dfd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;
+-webkit-user-select:none;user-select:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+/* ---------- PREVIEW CONTROLS ---------- */
+.preview-bar{position:sticky;top:0;z-index:60;background:#111;color:#fff;font-size:14px;text-align:center;padding:10px 16px}
+.preview-bar strong{color:#ffcf4a}
+.watermark{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.watermark span{position:absolute;white-space:nowrap;font-family:'Archivo Black',sans-serif;font-size:42px;
+color:rgba(214,56,43,.13);transform:rotate(-28deg);letter-spacing:2px}
+.locked{position:relative}
+.locked .blur{filter:blur(7px);opacity:.6;pointer-events:none}
+.lock-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.lock-msg .pill{background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.disabled-link{cursor:not-allowed}
+/* ---------- HEADER ---------- */
+header{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:.5px}
+.logo-badge{width:42px;height:42px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.logo-badge svg{width:24px;height:24px}
+.nav-links{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav-links a{opacity:.85}
+.nav-cta{background:var(--red);padding:10px 18px;border-radius:8px;font-weight:600}
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:22px}
+.stars{color:#ffcf4a;letter-spacing:2px}
+h1{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:1.05;margin-bottom:20px}
+.hero p.lead{font-size:19px;opacity:.85;max-width:520px;margin-bottom:32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:10px;font-weight:700;font-size:16px}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{border:2px solid rgba(255,255,255,.35);color:#fff}
+.hero-card{background:#fff;color:var(--ink);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hero-card h3{font-size:18px;margin-bottom:16px}
+.hero-card ul{list-style:none;display:grid;gap:12px}
+.hero-card li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check{flex:none;width:22px;height:22px;border-radius:50%;background:#e9f6ec;color:#1f8a3b;display:grid;place-items:center;font-size:13px;font-weight:700}
+/* ---------- SECTIONS ---------- */
+section{padding:80px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 48px}
+.sec-head .tag{color:var(--red);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{font-family:'Archivo Black',sans-serif;font-size:38px;line-height:1.15;margin:10px 0 14px;color:var(--navy)}
+.sec-head p{color:var(--muted);font-size:17px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.svc .ico{width:48px;height:48px;border-radius:12px;background:#fdecea;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.svc h3{font-size:18px;margin-bottom:8px;color:var(--navy)}
+.svc p{color:var(--muted);font-size:15px}
+.why{background:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.why-item .num{font-family:'Archivo Black',sans-serif;font-size:40px;color:var(--red)}
+.why-item h4{color:var(--navy);margin:4px 0 6px;font-size:17px}
+.why-item p{color:var(--muted);font-size:14px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rev p{font-size:15px}
+.rev .who{margin-top:auto;font-weight:700;color:var(--navy);font-size:14px}
+.rev .who span{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.g-badge{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;color:var(--muted);font-size:15px}
+.g-badge b{color:var(--navy);font-size:20px}
+.about{background:var(--navy);color:#fff}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about-photo{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,#24406a,#0b1726);display:grid;place-items:center;border:2px dashed rgba(255,255,255,.25);color:rgba(255,255,255,.6);text-align:center;padding:24px;font-size:14px}
+.about h2{color:#fff}
+.about p{opacity:.85;font-size:17px;margin-bottom:16px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px}
+.contact-row{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.contact-row:last-child{border-bottom:none}
+.contact-row .ico{width:46px;height:46px;border-radius:12px;background:#fdecea;display:grid;place-items:center;font-size:22px;flex:none}
+.contact-row small{display:block;color:var(--muted);font-size:13px}
+.contact-row strong{font-size:18px;color:var(--navy)}
+.form label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px;color:var(--navy)}
+.form input,.form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#faf9f6}
+.form textarea{min-height:110px}
+.form button{margin-top:16px;width:100%;border:none;cursor:not-allowed}
+footer{background:#0a1524;color:rgba(255,255,255,.7);padding:36px 0;font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.float-call{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--red);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(214,56,43,.45)}
+/* ---------- EFFECTS ---------- */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:70;background:linear-gradient(90deg,var(--red),#ffcf4a)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.blob.b1{width:380px;height:380px;background:#d6382b;top:-120px;right:-80px}
+.blob.b2{width:300px;height:300px;background:#2f5d9e;bottom:-140px;left:-60px;animation-duration:18s}
+.blob.b3{width:200px;height:200px;background:#ffcf4a;top:40%;left:45%;opacity:.18;animation-duration:22s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-60px,40px) scale(1.15)}}
+.hero-grid-bg{position:absolute;inset:0;z-index:0;opacity:.07;
+background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px;
+mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%)}
+.rotator{display:inline-block;color:var(--red);position:relative}
+.rotator .word{display:inline-block;animation:wordIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes wordIn{from{opacity:0;transform:translateY(40%) rotateX(60deg)}to{opacity:1;transform:none}}
+.hero h1,.hero .lead,.hero .btns,.hero .eyebrow{animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.3s}.hero .btns{animation-delay:.45s}
+.hero-card{animation:heroIn 1s .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s ease;transform-style:preserve-3d}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn-red{box-shadow:0 10px 26px rgba(214,56,43,.45)}
+.btn-red::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+body .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+body .reveal.in{opacity:1;transform:none}
+.svc,.rev,.contact-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.svc:hover,.rev:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(15,31,51,.12);border-color:rgba(214,56,43,.45)}
+.svc .ico{transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s}
+.svc:hover .ico{transform:rotate(-12deg) scale(1.15);background:var(--red)}
+.why-item{transition:transform .3s}
+.why-item:hover{transform:scale(1.06)}
+.float-call{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,56,43,.6)}70%{box-shadow:0 0 0 18px rgba(214,56,43,0)}100%{box-shadow:0 0 0 0 rgba(214,56,43,0)}}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--red);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.about-photo{transition:transform .5s}
+.about-photo:hover{transform:rotate(-2deg) scale(1.02)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+h1{font-size:40px}
+.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+.services,.reviews{grid-template-columns:1fr}
+.why-grid{grid-template-columns:repeat(2,1fr)}
+.nav-links{display:none}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="preview-bar">🔒 <strong>PREVIEW</strong> — This site was designed for Handyman to the Rescue by Raffin Web Design. It is not live yet. Some features are locked until the site is published.</div>
+<div class="watermark" id="wm"></div>
+<header>
+<div class="wrap nav">
+<div class="logo">
+<div class="logo-badge">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+</div>
+HANDYMAN TO THE RESCUE
+</div>
+<nav class="nav-links">
+<a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<span class="nav-cta disabled-link">(440) 915-0220</span>
+</div>
+</header>
+<div class="progress" id="progress"></div>
+<section class="hero">
+<div class="hero-grid-bg"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow"><span class="stars">★★★★★</span> 5.0 on Google · Cleveland, OH</div>
+<h1>Your to-do list,<br><span class="rotator" id="rotator"><span class="word">handled.</span></span></h1>
+<p class="lead">Honest, dependable handyman work for Cleveland homeowners. Repairs, plumbing fixes, drywall, assembly and more — done right at a fair price.</p>
+<div class="btns">
+<span class="btn btn-red disabled-link">📞 Call or Text (440) 915-0220</span>
+<a class="btn btn-ghost" href="#services">See Services</a>
+</div>
+</div>
+<div class="hero-card">
+<h3>Why neighbors call Miguel</h3>
+<ul>
+<li><span class="check">✓</span>Smart solutions to every problem, big or small</li>
+<li><span class="check">✓</span>Fair, upfront pricing with no pressure</li>
+<li><span class="check">✓</span>Trusted in your home, even when you're away</li>
+<li><span class="check">✓</span>Straight answers if a job is outside his scope</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="services">
+<div class="wrap">
+<div class="sec-head">
+<span class="tag">Services</span>
+<h2>Big jobs, small jobs, and everything in between</h2>
+<p>One call takes care of the whole list.</p>
+</div>
+<div class="services">
+<div class="svc"><div class="ico">🔧</div><h3>Plumbing Fixes</h3><p>Faucet installs, leaky drains, drain baskets and shut-off valve replacements.</p></div>
+<div class="svc"><div class="ico">🧱</div><h3>Drywall & Wall Repair</h3><p>Patching holes, cracks and damaged walls so they look like new.</p></div>
+<div class="svc"><div class="ico">🛁</div><h3>Tile, Grout & Caulking</h3><p>Re-caulking tubs and showers, removing failed grout and treating mold.</p></div>
+<div class="svc"><div class="ico">🪛</div><h3>Assembly & Installs</h3><p>Sheds, basketball hoops, furniture and more — put together right.</p></div>
+<div class="svc"><div class="ico">🖼️</div><h3>Hanging & Mounting</h3><p>Pictures, mirrors, shelves and décor hung level and secure.</p></div>
+<div class="svc"><div class="ico">🚪</div><h3>Doors & Hardware</h3><p>Doorknob and hardware replacement, plus general fixes around the house.</p></div>
+</div>
+</div>
+</section>
+<section class="why">
+<div class="wrap why-grid">
+<div class="why-item"><div class="num" data-count="5.0" data-suffix="★" data-dec="1">5.0★</div><h4>Google Rating</h4><p>Every review is five stars</p></div>
+<div class="why-item"><div class="num" data-count="6" data-suffix="/6">6/6</div><h4>Five-Star Reviews</h4><p>Not a single complaint</p></div>
+<div class="why-item"><div class="num">24/7</div><h4>Available</h4><p>Call or text any time</p></div>
+<div class="why-item"><div class="num" data-count="100" data-suffix="%">100%</div><h4>Honest Work</h4><p>No upselling, ever</p></div>
+</div>
+</section>
+<section id="reviews">
+<div class="wrap">
+<div class="sec-head">
+<span class="tag">Reviews</span>
+<h2>What Cleveland homeowners say</h2>
+</div>
+<div class="reviews">
+<div class="rev"><div class="stars">★★★★★</div><p>"Miguel is such a gem! He spent many days working through a long list of to-dos around the house… He was professional and had great prices. He can do anything!"</p><div class="who">Rachel S. B.<span>Google review</span></div></div>
+<div class="rev"><div class="stars">★★★★★</div><p>"Handyman to the Rescue has become my favorite service for handyman work. Miguel is dependable, very helpful, honest and thorough."</p><div class="who">Lynn L.<span>Google review</span></div></div>
+<div class="rev"><div class="stars">★★★★★</div><p>"I trust them completely, even when I am not home while the work is being done… His pricing is fair, the quality of the work speaks for itself."</p><div class="who">Ryanne H.<span>Google review</span></div></div>
+</div>
+<div class="locked" style="margin-top:20px">
+<div class="reviews blur">
+<div class="rev"><div class="stars">★★★★★</div><p>"We couldn't be happier with him as an individual and the work he did. Will definitely contact him for any future needs."</p><div class="who">Brenda M.<span>Google review</span></div></div>
+<div class="rev"><div class="stars">★★★★★</div><p>"He was quick, professional, and did great-quality work at a very reasonable price."</p><div class="who">Milagros B.<span>Google review</span></div></div>
+<div class="rev"><div class="stars">★★★★★</div><p>"This gentleman knows plumbing, he has good energy and is honest. Very good pricing and trustworthy professional."</p><div class="who">Google reviewer<span>Google review</span></div></div>
+</div>
+<div class="lock-msg"><span class="pill">🔒 More reviews unlock in the full site</span></div>
+</div>
+<div class="g-badge"><b>5.0</b><span class="stars">★★★★★</span> from every Google review</div>
+</div>
+</section>
+<section id="about" class="about">
+<div class="wrap about-grid">
+<div class="about-photo">📷<br>Your photo goes here<br>(added in the full site)</div>
+<div>
+<span class="tag" style="color:#ff8a7f;font-weight:700;letter-spacing:2px;font-size:13px">MEET MIGUEL</span>
+<h2>A handyman you can actually trust</h2>
+<p>Handyman to the Rescue is Miguel's local handyman service, built on one simple idea: treat every home like it's your own family's.</p>
+<p>Customers know him for showing up when he says he will, explaining the options in plain language, and being upfront when a job is better suited for someone else. No pressure, no surprise charges — just solid work at a fair price.</p>
+<p>Well known on Nextdoor and trusted by neighbors across the Cleveland area.</p>
+</div>
+</div>
+</section>
+<section id="gallery">
+<div class="wrap">
+<div class="sec-head">
+<span class="tag">Our Work</span>
+<h2>Recent projects</h2>
+</div>
+<div class="locked">
+<div class="services blur">
+<div class="svc" style="height:200px;background:#dfe5ee"></div>
+<div class="svc" style="height:200px;background:#e9e2d8"></div>
+<div class="svc" style="height:200px;background:#dfe5ee"></div>
+</div>
+<div class="lock-msg"><span class="pill">🔒 Photo gallery unlocks in the full site</span></div>
+</div>
+</div>
+</section>
+<section id="contact" style="background:#fff">
+<div class="wrap">
+<div class="sec-head">
+<span class="tag">Contact</span>
+<h2>Let's tackle your to-do list</h2>
+<p>Call or text Miguel any time to talk about your project.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card">
+<div class="contact-row"><div class="ico">📞</div><div><small>Call or Text</small><strong>(440) 915-0220</strong></div></div>
+<div class="contact-row"><div class="ico">🕒</div><div><small>Hours</small><strong>Open 24 hours, 7 days</strong></div></div>
+<div class="contact-row"><div class="ico">📍</div><div><small>Service Area</small><strong>Cleveland & nearby suburbs</strong></div></div>
+<div class="contact-row"><div class="ico">⭐</div><div><small>Google Rating</small><strong>5.0 stars</strong></div></div>
+</div>
+<div class="contact-card locked">
+<div class="form blur">
+<label>Name</label><input disabled placeholder="Your name">
+<label>Phone</label><input disabled placeholder="(555) 555-5555">
+<label>What do you need done?</label><textarea disabled placeholder="Tell Miguel about your project"></textarea>
+<button class="btn btn-red" disabled>Request Estimate</button>
+</div>
+<div class="lock-msg"><span class="pill">🔒 Estimate request form activates when the site goes live</span></div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="wrap foot">
+<span>© 2026 Handyman to the Rescue · Cleveland, Ohio · (440) 915-0220</span>
+<span>Preview designed by Raffin Web Design</span>
+</div>
+</footer>
+<span class="float-call disabled-link">📞 Call Now</span>
+<script>
+(function(){
+var wm=document.getElementById('wm'), html='';
+for(var r=0;r<10;r++){for(var c=0;c<4;c++){
+html+='<span style="top:'+(r*14-10)+'%;left:'+(c*32-12+(r%2)*16)+'%">PREVIEW · RAFFIN WEB DESIGN</span>';
+}}
+wm.innerHTML=html;
+})();
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+var words=['handled.','fixed.','done right.','off your plate.'],i=0,el=document.getElementById('rotator');
+if(reduce)return;
+setInterval(function(){i=(i+1)%words.length;el.innerHTML='<span class="word">'+words[i]+'</span>'},2400);
+})();
+window.addEventListener('scroll',function(){
+var h=document.documentElement;
+document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+(function(){
+var groups=document.querySelectorAll('.sec-head,.svc,.rev,.why-item,.about-grid>*,.contact-card,.g-badge,.locked');
+groups.forEach(function(el){
+el.classList.add('reveal');
+var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
+el.style.transitionDelay=(Math.min(sibs,5)*0.09)+'s';
+});
+if(!('IntersectionObserver' in window)||reduce){groups.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){
+if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('reveal','in');t.style.transitionDelay=''},1500)}})},{threshold:.15});
+groups.forEach(function(e){io.observe(e)});
+})();
+(function(){
+var nums=document.querySelectorAll('[data-count]');
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){
+if(!e.isIntersecting)return;io.unobserve(e.target);
+var el=e.target,end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suffix||'',t0=null;
+if(reduce){return}
+function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1),v=end*(1-Math.pow(1-p,3));
+el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)}
+requestAnimationFrame(step);
+})},{threshold:.5});
+nums.forEach(function(n){io.observe(n)});
+})();
+(function(){
+var card=document.querySelector('.hero-card');if(reduce||!card)return;
+card.addEventListener('mousemove',function(e){
+var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+card.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
+});
+card.addEventListener('mouseleave',function(){card.style.transform=''});
+})();
+document.addEventListener('copy',function(e){e.preventDefault()});
+document.addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey)&&['c','s','u','p'].indexOf(e.key.toLowerCase())>-1){e.preventDefault()}
+});
+</script>
+</body>
+</html>
