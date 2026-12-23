@@ -91,6 +91,18 @@ h2{font-family:'Archivo Black',sans-serif;font-size:38px;line-height:1.15;margin
 .about-photo svg{width:96px;height:96px}
 .about-photo b{font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:.5px}
 .about-photo span{opacity:.75;font-size:15px}
+.about-photo.has-img{padding:0;overflow:hidden;border:none!important}
+.about-photo.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g-item{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:1;background:#e9e5de}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.g-item:hover img{transform:scale(1.08)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(10,21,36,.8))}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,21,36,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:10px}
+.lightbox button{position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
 footer{background:#0a1524;color:rgba(255,255,255,.7);padding:36px 0;font-size:14px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .float-call{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--red);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(214,56,43,.45)}
@@ -153,7 +165,7 @@ h1{font-size:40px}
 HANDYMAN TO THE RESCUE
 </div>
 <nav class="nav-links">
-<a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#work">Our Work</a><a href="#contact">Contact</a>
 </nav>
 <a class="nav-cta" href="tel:+14409150220">(440) 915-0220</a>
 </div>
@@ -229,7 +241,7 @@ HANDYMAN TO THE RESCUE
 </section>
 <section id="about" class="about">
 <div class="wrap about-grid">
-<div class="about-photo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a7f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>HANDYMAN TO THE RESCUE</b><span>Serving Cleveland &amp; nearby suburbs</span><span class="stars">★★★★★</span></div>
+<div class="about-photo has-img"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4uIguNz6emXfWIql5Ft1FY74t8Tnm6okLn3G3sCY9sxWriZ0dhDhbgjYURHON8wu9HGctErtmerp7Z6dfnZk7DiEjo2kZpkfkNssfM8cgWx142o2faMJVkuWNl0yLllnGxV9runijj8i-k=w700-k-no" alt="Miguel, owner of Handyman to the Rescue" loading="lazy"></div>
 <div>
 <span class="tag" style="color:#ff8a7f;font-weight:700;letter-spacing:2px;font-size:13px">MEET MIGUEL</span>
 <h2>A handyman you can actually trust</h2>
@@ -239,6 +251,26 @@ HANDYMAN TO THE RESCUE
 </div>
 </div>
 </section>
+<section id="work">
+<div class="wrap">
+<div class="sec-head">
+<span class="tag">Our Work</span>
+<h2>Recent projects</h2>
+<p>A few jobs Miguel has finished for Cleveland homeowners. Tap a photo to see it bigger.</p>
+</div>
+<div class="gallery">
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5ruiiSx2RsOohR3FxVmt8g8NqtbYO62PyEUXzyV_2NTzUWONksaHB0nO0RjJPRD1euHCmYuC7NNKS7qNA5sM93UewyyUQBnbaeEQu-lpDvR6T4cizAtNWnLdEdHy6dzUvxqGZmdlAXXMa5=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5ruiiSx2RsOohR3FxVmt8g8NqtbYO62PyEUXzyV_2NTzUWONksaHB0nO0RjJPRD1euHCmYuC7NNKS7qNA5sM93UewyyUQBnbaeEQu-lpDvR6T4cizAtNWnLdEdHy6dzUvxqGZmdlAXXMa5=w600-h600-n-k-no" alt="Shed build" loading="lazy"><figcaption>Shed build</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4o4ar2Fq0B_8lMxrJL11olmI5L1B4tv-Cj8-V_0YEsX7UAZ1pImP3v62gcu4rkw6a0q9BF_ewUWbRQL7ytpwvrh1bfaQu8pum1rqrKvnC7gC1fyXcO-12OqwvVVevi1SNZWZ4ZGUfLqTE=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4o4ar2Fq0B_8lMxrJL11olmI5L1B4tv-Cj8-V_0YEsX7UAZ1pImP3v62gcu4rkw6a0q9BF_ewUWbRQL7ytpwvrh1bfaQu8pum1rqrKvnC7gC1fyXcO-12OqwvVVevi1SNZWZ4ZGUfLqTE=w600-h600-n-k-no" alt="Shed build, start to finish" loading="lazy"><figcaption>Shed build, start to finish</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7mWO84bKoAqKM-rCu7ee8ciGxtvkknhz2LzGeAXB9r2sNR8DLDh1-5tw3UhNTCHVIZwNmgv810KWtp3_3AxwTWwYg3SJyBJ4X8ecNZfv_66ke4id6JqX7uq8-C8c6KP-jE9vRMOmJyfLA=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7mWO84bKoAqKM-rCu7ee8ciGxtvkknhz2LzGeAXB9r2sNR8DLDh1-5tw3UhNTCHVIZwNmgv810KWtp3_3AxwTWwYg3SJyBJ4X8ecNZfv_66ke4id6JqX7uq8-C8c6KP-jE9vRMOmJyfLA=w600-h600-n-k-no" alt="Kitchen plumbing" loading="lazy"><figcaption>Kitchen plumbing</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb52gRf0cQZlvbXkv9suRKocd776IlOcJJfS6SnrNjCf8efact1ZhCbP5RwMfIhe_jn_FdX632FvPC4UM47Pp88YccaBiNlRfZzR1TWIUvJQlu1oPQpZU0s0BjS-VA5P_gWGZ5xeTUwf87g=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb52gRf0cQZlvbXkv9suRKocd776IlOcJJfS6SnrNjCf8efact1ZhCbP5RwMfIhe_jn_FdX632FvPC4UM47Pp88YccaBiNlRfZzR1TWIUvJQlu1oPQpZU0s0BjS-VA5P_gWGZ5xeTUwf87g=w600-h600-n-k-no" alt="Plumbing repair" loading="lazy"><figcaption>Plumbing repair</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5I0hX7vDgvEGNhLm2-fuRbtc4mF5Sa9UMYuXO4Ms4F0i_VSJ1VNQ4Z0uSS2JVV4TLD8xX8egElWN0H5GOOeCdO_DdjnGXoKsBobV7ASfxugE2VJod8_H1GWgkvAc_vogCE0XJ5XaFKUMM=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5I0hX7vDgvEGNhLm2-fuRbtc4mF5Sa9UMYuXO4Ms4F0i_VSJ1VNQ4Z0uSS2JVV4TLD8xX8egElWN0H5GOOeCdO_DdjnGXoKsBobV7ASfxugE2VJod8_H1GWgkvAc_vogCE0XJ5XaFKUMM=w600-h600-n-k-no" alt="Storm door install" loading="lazy"><figcaption>Storm door install</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7C1ZoQNf9Cmr_Ec5AQ1ZsXeSUqzM1TmmT-m7kWokyzgpy0gQeY4bPeOE5IaRVGQb6LsZCk-26WywwLNFAZNFM_VZIUh-Dz9DRq42Adn2OppsLGdKV4Nj0LD6FhBZvhji0PdQlTrpteeos=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7C1ZoQNf9Cmr_Ec5AQ1ZsXeSUqzM1TmmT-m7kWokyzgpy0gQeY4bPeOE5IaRVGQb6LsZCk-26WywwLNFAZNFM_VZIUh-Dz9DRq42Adn2OppsLGdKV4Nj0LD6FhBZvhji0PdQlTrpteeos=w600-h600-n-k-no" alt="Door hardware" loading="lazy"><figcaption>Door hardware</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6DxXA8qU9YM-OJ9Pp6YPaVpZlj0TBo_p6DFs6lv0s5ywxH0XuqK1t9oDOsB-WqGTAoYTS7157GJBXX6TQiTWhC1dJCOKnokMYTAKCqFnxjy4islwTuI5apud8TrSbXVk1knds0ugDj2hHU=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6DxXA8qU9YM-OJ9Pp6YPaVpZlj0TBo_p6DFs6lv0s5ywxH0XuqK1t9oDOsB-WqGTAoYTS7157GJBXX6TQiTWhC1dJCOKnokMYTAKCqFnxjy4islwTuI5apud8TrSbXVk1knds0ugDj2hHU=w600-h600-n-k-no" alt="Basement floor painting" loading="lazy"><figcaption>Basement floor painting</figcaption></figure>
+<figure class="g-item" data-full="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5DsT7MLXI_YlPgP9AqlRvw7Y9sK5_gimuM6QYLQZ6UYdAVo4bv7JdCmCNeiJysmHtELNHnZSqpE6atz0s1aHFRIKI-1VtpXWv9aghHqr04y0Mx73uYi5AersUFn1HURVHcYydXZu8oABWW=w1400-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5DsT7MLXI_YlPgP9AqlRvw7Y9sK5_gimuM6QYLQZ6UYdAVo4bv7JdCmCNeiJysmHtELNHnZSqpE6atz0s1aHFRIKI-1VtpXWv9aghHqr04y0Mx73uYi5AersUFn1HURVHcYydXZu8oABWW=w600-h600-n-k-no" alt="Drywall ceiling" loading="lazy"><figcaption>Drywall ceiling</figcaption></figure>
+</div>
+</div>
+</section>
+<div class="lightbox" id="lightbox"><img alt=""><button aria-label="Close">✕</button></div>
 <section id="contact" style="background:#fff">
 <div class="wrap">
 <div class="sec-head">
@@ -288,7 +320,7 @@ document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.c
 },{passive:true});
 // Reveal on scroll with stagger
 (function(){
-var groups=document.querySelectorAll('.sec-head,.svc,.rev,.why-item,.about-grid>*,.contact-card,.g-badge');
+var groups=document.querySelectorAll('.sec-head,.svc,.rev,.why-item,.about-grid>*,.contact-card,.g-badge,.g-item');
 groups.forEach(function(el){
 el.classList.add('reveal');
 var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
@@ -320,6 +352,12 @@ var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-
 card.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
 });
 card.addEventListener('mouseleave',function(){card.style.transform=''});
+})();
+// Photo lightbox
+(function(){
+var lb=document.getElementById('lightbox'),img=lb.querySelector('img');
+document.querySelectorAll('.g-item').forEach(function(f){f.addEventListener('click',function(){img.src=f.dataset.full;img.alt=f.querySelector('img').alt;lb.classList.add('open')})});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
 })();
 // Estimate form: open a pre-filled email to Miguel
 document.getElementById('estimate').addEventListener('submit',function(e){
