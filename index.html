@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>PREVIEW – Handyman to the Rescue | Cleveland Handyman</title>
+<title>Handyman to the Rescue | Cleveland Handyman Services</title>
+<meta name="description" content="Handyman to the Rescue: honest, dependable handyman work in Cleveland, OH. Plumbing fixes, drywall, caulking, assembly, mounting and more. 5.0 stars on Google. Call or text (440) 915-0220.">
+<meta property="og:title" content="Handyman to the Rescue | Cleveland Handyman">
+<meta property="og:description" content="Honest, dependable handyman work in Cleveland. 5.0 stars on Google. Call or text (440) 915-0220.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raffinwebdesign-sys.github.io/handyman-to-the-rescue/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,21 +18,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;
--webkit-user-select:none;user-select:none}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-/* ---------- PREVIEW CONTROLS ---------- */
-.preview-bar{position:sticky;top:0;z-index:60;background:#111;color:#fff;font-size:14px;text-align:center;padding:10px 16px}
-.preview-bar strong{color:#ffcf4a}
-.watermark{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.watermark span{position:absolute;white-space:nowrap;font-family:'Archivo Black',sans-serif;font-size:42px;
-color:rgba(214,56,43,.13);transform:rotate(-28deg);letter-spacing:2px}
-.locked{position:relative}
-.locked .blur{filter:blur(7px);opacity:.6;pointer-events:none}
-.lock-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
-.lock-msg .pill{background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.disabled-link{cursor:not-allowed}
 /* ---------- HEADER ---------- */
 header{background:var(--navy);color:#fff}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
@@ -40,10 +32,12 @@ header{background:var(--navy);color:#fff}
 .nav-cta{background:var(--red);padding:10px 18px;border-radius:8px;font-weight:600}
 /* ---------- HERO ---------- */
 .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(214,56,43,.18)}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:22px}
 .stars{color:#ffcf4a;letter-spacing:2px}
 h1{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:1.05;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--red)}
 .hero p.lead{font-size:19px;opacity:.85;max-width:520px;margin-bottom:32px}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:10px;font-weight:700;font-size:16px}
@@ -92,7 +86,11 @@ h2{font-family:'Archivo Black',sans-serif;font-size:38px;line-height:1.15;margin
 .form label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px;color:var(--navy)}
 .form input,.form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#faf9f6}
 .form textarea{min-height:110px}
-.form button{margin-top:16px;width:100%;border:none;cursor:not-allowed}
+.form button{margin-top:16px;width:100%;border:none;cursor:pointer;justify-content:center}
+.about-photo{flex-direction:column;gap:14px;border:2px solid rgba(255,255,255,.12)!important;color:#fff!important}
+.about-photo svg{width:96px;height:96px}
+.about-photo b{font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:.5px}
+.about-photo span{opacity:.75;font-size:15px}
 footer{background:#0a1524;color:rgba(255,255,255,.7);padding:36px 0;font-size:14px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .float-call{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--red);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(214,56,43,.45)}
@@ -103,6 +101,7 @@ footer{background:#0a1524;color:rgba(255,255,255,.7);padding:36px 0;font-size:14
 .blob.b2{width:300px;height:300px;background:#2f5d9e;bottom:-140px;left:-60px;animation-duration:18s}
 .blob.b3{width:200px;height:200px;background:#ffcf4a;top:40%;left:45%;opacity:.18;animation-duration:22s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-60px,40px) scale(1.15)}}
+.hero::after{display:none}
 .hero-grid-bg{position:absolute;inset:0;z-index:0;opacity:.07;
 background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:44px 44px;
 mask-image:radial-gradient(ellipse at 30% 40%,#000 30%,transparent 75%)}
@@ -144,9 +143,7 @@ h1{font-size:40px}
 }
 </style>
 </head>
-<body oncontextmenu="return false">
-<div class="preview-bar">🔒 <strong>PREVIEW</strong> — This site was designed for Handyman to the Rescue by Raffin Web Design. It is not live yet. Some features are locked until the site is published.</div>
-<div class="watermark" id="wm"></div>
+<body>
 <header>
 <div class="wrap nav">
 <div class="logo">
@@ -158,7 +155,7 @@ HANDYMAN TO THE RESCUE
 <nav class="nav-links">
 <a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a>
 </nav>
-<span class="nav-cta disabled-link">(440) 915-0220</span>
+<a class="nav-cta" href="tel:+14409150220">(440) 915-0220</a>
 </div>
 </header>
 <div class="progress" id="progress"></div>
@@ -171,7 +168,7 @@ HANDYMAN TO THE RESCUE
 <h1>Your to-do list,<br><span class="rotator" id="rotator"><span class="word">handled.</span></span></h1>
 <p class="lead">Honest, dependable handyman work for Cleveland homeowners. Repairs, plumbing fixes, drywall, assembly and more — done right at a fair price.</p>
 <div class="btns">
-<span class="btn btn-red disabled-link">📞 Call or Text (440) 915-0220</span>
+<a class="btn btn-red" href="tel:+14409150220">📞 Call or Text (440) 915-0220</a>
 <a class="btn btn-ghost" href="#services">See Services</a>
 </div>
 </div>
@@ -222,42 +219,23 @@ HANDYMAN TO THE RESCUE
 <div class="rev"><div class="stars">★★★★★</div><p>"Handyman to the Rescue has become my favorite service for handyman work. Miguel is dependable, very helpful, honest and thorough."</p><div class="who">Lynn L.<span>Google review</span></div></div>
 <div class="rev"><div class="stars">★★★★★</div><p>"I trust them completely, even when I am not home while the work is being done… His pricing is fair, the quality of the work speaks for itself."</p><div class="who">Ryanne H.<span>Google review</span></div></div>
 </div>
-<div class="locked" style="margin-top:20px">
-<div class="reviews blur">
+<div class="reviews" style="margin-top:20px">
 <div class="rev"><div class="stars">★★★★★</div><p>"We couldn't be happier with him as an individual and the work he did. Will definitely contact him for any future needs."</p><div class="who">Brenda M.<span>Google review</span></div></div>
 <div class="rev"><div class="stars">★★★★★</div><p>"He was quick, professional, and did great-quality work at a very reasonable price."</p><div class="who">Milagros B.<span>Google review</span></div></div>
 <div class="rev"><div class="stars">★★★★★</div><p>"This gentleman knows plumbing, he has good energy and is honest. Very good pricing and trustworthy professional."</p><div class="who">Google reviewer<span>Google review</span></div></div>
-</div>
-<div class="lock-msg"><span class="pill">🔒 More reviews unlock in the full site</span></div>
 </div>
 <div class="g-badge"><b>5.0</b><span class="stars">★★★★★</span> from every Google review</div>
 </div>
 </section>
 <section id="about" class="about">
 <div class="wrap about-grid">
-<div class="about-photo">📷<br>Your photo goes here<br>(added in the full site)</div>
+<div class="about-photo"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a7f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>HANDYMAN TO THE RESCUE</b><span>Serving Cleveland &amp; nearby suburbs</span><span class="stars">★★★★★</span></div>
 <div>
 <span class="tag" style="color:#ff8a7f;font-weight:700;letter-spacing:2px;font-size:13px">MEET MIGUEL</span>
 <h2>A handyman you can actually trust</h2>
 <p>Handyman to the Rescue is Miguel's local handyman service, built on one simple idea: treat every home like it's your own family's.</p>
 <p>Customers know him for showing up when he says he will, explaining the options in plain language, and being upfront when a job is better suited for someone else. No pressure, no surprise charges — just solid work at a fair price.</p>
 <p>Well known on Nextdoor and trusted by neighbors across the Cleveland area.</p>
-</div>
-</div>
-</section>
-<section id="gallery">
-<div class="wrap">
-<div class="sec-head">
-<span class="tag">Our Work</span>
-<h2>Recent projects</h2>
-</div>
-<div class="locked">
-<div class="services blur">
-<div class="svc" style="height:200px;background:#dfe5ee"></div>
-<div class="svc" style="height:200px;background:#e9e2d8"></div>
-<div class="svc" style="height:200px;background:#dfe5ee"></div>
-</div>
-<div class="lock-msg"><span class="pill">🔒 Photo gallery unlocks in the full site</span></div>
 </div>
 </div>
 </section>
@@ -270,19 +248,20 @@ HANDYMAN TO THE RESCUE
 </div>
 <div class="contact-grid">
 <div class="contact-card">
-<div class="contact-row"><div class="ico">📞</div><div><small>Call or Text</small><strong>(440) 915-0220</strong></div></div>
+<div class="contact-row"><div class="ico">📞</div><div><small>Call or Text</small><strong><a href="tel:+14409150220">(440) 915-0220</a></strong></div></div>
+<div class="contact-row"><div class="ico">✉️</div><div><small>Email</small><strong style="font-size:16px;word-break:break-all"><a href="mailto:migueltotherescue4u@gmail.com">migueltotherescue4u@gmail.com</a></strong></div></div>
 <div class="contact-row"><div class="ico">🕒</div><div><small>Hours</small><strong>Open 24 hours, 7 days</strong></div></div>
 <div class="contact-row"><div class="ico">📍</div><div><small>Service Area</small><strong>Cleveland & nearby suburbs</strong></div></div>
 <div class="contact-row"><div class="ico">⭐</div><div><small>Google Rating</small><strong>5.0 stars</strong></div></div>
 </div>
-<div class="contact-card locked">
-<div class="form blur">
-<label>Name</label><input disabled placeholder="Your name">
-<label>Phone</label><input disabled placeholder="(555) 555-5555">
-<label>What do you need done?</label><textarea disabled placeholder="Tell Miguel about your project"></textarea>
-<button class="btn btn-red" disabled>Request Estimate</button>
-</div>
-<div class="lock-msg"><span class="pill">🔒 Estimate request form activates when the site goes live</span></div>
+<div class="contact-card">
+<form class="form" id="estimate">
+<label for="f-name">Name</label><input id="f-name" required placeholder="Your name">
+<label for="f-phone">Phone</label><input id="f-phone" type="tel" required placeholder="(555) 555-5555">
+<label for="f-job">What do you need done?</label><textarea id="f-job" required placeholder="Tell Miguel about your project"></textarea>
+<button class="btn btn-red" type="submit">Request Estimate</button>
+<p style="font-size:13px;color:var(--muted);margin-top:10px">This opens an email to Miguel with your details filled in. Prefer to talk? Call or text (440) 915-0220.</p>
+</form>
 </div>
 </div>
 </div>
@@ -290,30 +269,26 @@ HANDYMAN TO THE RESCUE
 <footer>
 <div class="wrap foot">
 <span>© 2026 Handyman to the Rescue · Cleveland, Ohio · (440) 915-0220</span>
-<span>Preview designed by Raffin Web Design</span>
+<span>Website by Raffin Web Design</span>
 </div>
 </footer>
-<span class="float-call disabled-link">📞 Call Now</span>
+<a class="float-call" href="tel:+14409150220">📞 Call Now</a>
 <script>
-(function(){
-var wm=document.getElementById('wm'), html='';
-for(var r=0;r<10;r++){for(var c=0;c<4;c++){
-html+='<span style="top:'+(r*14-10)+'%;left:'+(c*32-12+(r%2)*16)+'%">PREVIEW · RAFFIN WEB DESIGN</span>';
-}}
-wm.innerHTML=html;
-})();
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Rotating headline word
 (function(){
 var words=['handled.','fixed.','done right.','off your plate.'],i=0,el=document.getElementById('rotator');
 if(reduce)return;
 setInterval(function(){i=(i+1)%words.length;el.innerHTML='<span class="word">'+words[i]+'</span>'},2400);
 })();
+// Scroll progress bar
 window.addEventListener('scroll',function(){
 var h=document.documentElement;
 document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
 },{passive:true});
+// Reveal on scroll with stagger
 (function(){
-var groups=document.querySelectorAll('.sec-head,.svc,.rev,.why-item,.about-grid>*,.contact-card,.g-badge,.locked');
+var groups=document.querySelectorAll('.sec-head,.svc,.rev,.why-item,.about-grid>*,.contact-card,.g-badge');
 groups.forEach(function(el){
 el.classList.add('reveal');
 var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
@@ -324,6 +299,7 @@ var io=new IntersectionObserver(function(entries){entries.forEach(function(e){
 if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('reveal','in');t.style.transitionDelay=''},1500)}})},{threshold:.15});
 groups.forEach(function(e){io.observe(e)});
 })();
+// Count-up stats
 (function(){
 var nums=document.querySelectorAll('[data-count]');
 var io=new IntersectionObserver(function(entries){entries.forEach(function(e){
@@ -336,6 +312,7 @@ requestAnimationFrame(step);
 })},{threshold:.5});
 nums.forEach(function(n){io.observe(n)});
 })();
+// 3D tilt on hero card
 (function(){
 var card=document.querySelector('.hero-card');if(reduce||!card)return;
 card.addEventListener('mousemove',function(e){
@@ -344,9 +321,12 @@ card.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10
 });
 card.addEventListener('mouseleave',function(){card.style.transform=''});
 })();
-document.addEventListener('copy',function(e){e.preventDefault()});
-document.addEventListener('keydown',function(e){
-if((e.ctrlKey||e.metaKey)&&['c','s','u','p'].indexOf(e.key.toLowerCase())>-1){e.preventDefault()}
+// Estimate form: open a pre-filled email to Miguel
+document.getElementById('estimate').addEventListener('submit',function(e){
+e.preventDefault();
+var n=document.getElementById('f-name').value,p=document.getElementById('f-phone').value,j=document.getElementById('f-job').value;
+var body='Name: '+n+'\nPhone: '+p+'\n\n'+j;
+location.href='mailto:migueltotherescue4u@gmail.com?subject='+encodeURIComponent('Estimate request from '+n)+'&body='+encodeURIComponent(body);
 });
 </script>
 </body>
